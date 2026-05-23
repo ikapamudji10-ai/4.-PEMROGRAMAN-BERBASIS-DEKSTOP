@@ -1,0 +1,26 @@
+public class Menu {
+
+    // Atribut menu
+    String nama;
+    String kategori;
+    int harga;
+   
+    public Menu(String nama, String kategori, int harga) {
+        this.nama = nama;
+        this.kategori = kategori;
+        this.harga = harga;
+    }
+
+    // Method tampil data menu
+    public void tampilMenu(int nomor) {
+
+        // Membuat tampilan sejajar
+        System.out.printf(
+                "%-3d %-20s %-15s Rp.%,8d,-\n",
+                nomor,
+                nama,
+                kategori,
+                harga
+        );
+    }
+}

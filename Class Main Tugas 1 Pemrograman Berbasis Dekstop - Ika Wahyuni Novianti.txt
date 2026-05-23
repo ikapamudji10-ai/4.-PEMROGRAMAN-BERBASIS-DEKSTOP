@@ -1,0 +1,255 @@
+import java.util.Scanner;
+import java.text.DecimalFormat; //Untuk membuat tampilan desimal format pada harga 
+
+public class Main {
+    public static void main(String[] args) {
+        //Membuat objek scanner untuk membaca masukan pengguna
+        Scanner input = new Scanner(System.in); 
+        
+        //Membuat objek pada tampilan harga menjadi contoh: Rp. 15.000,-
+        DecimalFormat formatHarga = new DecimalFormat("#,###.##");
+        
+        //Menyimpan data menu menggunakan Array
+        //Minimal 4 menu untuk setiap kategori
+        //Membuat array bertipe menu dengan kapasitas 8 array
+        Menu[] daftarMenu = new Menu [8];
+        
+        //Memasukkan List Menu kedalam array
+        daftarMenu[0] = new Menu ("Ramen Curry", 35000, "Makanan");
+        daftarMenu[1] = new Menu ("Ramen Original", 30000, "Makanan");
+        daftarMenu[2] = new Menu ("Nasi Goreng Seafood", 30000, "Makanan");
+        daftarMenu[3] = new Menu ("Nasi Bakar Seafood", 30000, "Makanan");
+        daftarMenu[4] = new Menu ("Cappucino", 18000, "Minuman");
+        daftarMenu[5] = new Menu ("Salted Caramel Coffe", 15000, "Minuman");
+        daftarMenu[6] = new Menu ("Air Mineral", 8000, "Minuman");
+        daftarMenu[7] = new Menu ("Hazelnut Coffe", 18000, "Minuman");
+        
+        //Bagian 2 Menampilkan data menu yang sudah dikelompokkan berdasarkan kategori
+        System.out.println("        SELAMAT DATANG DI ZIA RESTO        ");
+        System.out.println("===========================================");
+        System.out.println("           DAFTAR MENU ZIA RESTO           ");
+        System.out.println("===========================================");
+        
+        System.out.println("\n --- MENU MAKANAN ---");
+        System.out.printf("%-25s : Rp %s%n", daftarMenu[0].getNama(), formatHarga.format(daftarMenu[0].getHarga()) + ",-");
+        System.out.printf("%-25s : Rp %s%n", daftarMenu[1].getNama(), formatHarga.format(daftarMenu[1].getHarga()) + ",-");
+        System.out.printf("%-25s : Rp %s%n", daftarMenu[2].getNama(), formatHarga.format(daftarMenu[2].getHarga()) + ",-");
+        System.out.printf("%-25s : Rp %s%n", daftarMenu[3].getNama(), formatHarga.format(daftarMenu[3].getHarga()) + ",-");
+        
+        System.out.println("\n --- MENU MINUMAN ---");
+        System.out.printf("%-25s : Rp %s%n", daftarMenu[4].getNama(), formatHarga.format(daftarMenu[4].getHarga()) + ",-");
+        System.out.printf("%-25s : Rp %s%n", daftarMenu[5].getNama(), formatHarga.format(daftarMenu[5].getHarga()) + ",-");
+        System.out.printf("%-25s : Rp %s%n", daftarMenu[6].getNama(), formatHarga.format(daftarMenu[6].getHarga()) + ",-");
+        System.out.printf("%-25s : Rp %s%n", daftarMenu[7].getNama(), formatHarga.format(daftarMenu[7].getHarga()) + ",-");
+        
+        //Menerima Pesanan Maksimal 4 Menu
+        System.out.println("===========================================");
+        System.out.println("               NOTA PESANAN                ");
+        System.out.println("===========================================");
+        System.out.println("Anda dapat memesan maksimal 4 macam menu...");
+        
+        //Melakukan deklarasi variabel untuk menyimpan data pesanan
+        String menu1 ="", menu2 = "", menu3 = "", menu4 = "";
+        int jumlah1 = 0, jumlah2 = 0, jumlah3 = 0, jumlah4 = 0;
+        double harga1 = 0, harga2 = 0, harga3 = 0, harga4 = 0;
+        String jawaban;
+        
+        //Input Menu ke-1    
+        System.out.print("Masukkan Menu ke-1: ");
+        menu1 = input.nextLine();
+        System.out.print("Jumlah: ");
+        jumlah1 = input.nextInt();
+        input.nextLine(); 
+        
+        //Menanyakan apakah akan menambah menu lainnya
+        System.out.print("Apakah ingin menambah menu lain? (Y/T): ");
+        jawaban = input.nextLine();
+        
+        //Memasukkan menu ke-2
+        if (jawaban.equalsIgnoreCase("Y")) {
+            System.out.print("Masukkan Menu ke-2: ");
+            menu2 = input.nextLine();
+            System.out.print("Jumlah: ");
+            jumlah2 = input.nextInt();
+            input.nextLine(); 
+        
+            //Menanyakan apakah akan menambah menu lainnya
+            System.out.print("Apakah ingin menambah menu lain? (Y/T): ");
+            jawaban = input.nextLine();
+        
+            //Memasukkan menu ke-3
+            if (jawaban.equalsIgnoreCase("Y")){
+            System.out.print("Masukkan Menu ke-3: ");
+            menu3 = input.nextLine();
+            System.out.print("Jumlah: ");
+            jumlah3 = input.nextInt();
+            input.nextLine();
+        
+                //Menanyakan apakah akan menambah menu lainnya
+                System.out.print("Apakah ingin menambah menu lain? (Y/T): ");
+                jawaban = input.nextLine();
+        
+                //Memasukkan menu ke-4
+                if (jawaban.equalsIgnoreCase("Y")) {
+                    System.out.print("Masukkan Menu ke-4: ");
+                    menu4 = input.nextLine();
+                    System.out.print("Jumlah: ");
+                    jumlah4 = input.nextInt();
+                    input.nextLine();
+                    System.out.println("\nPemesanan Selesai (Maksimal 4 menu telah tercapai)");
+                } 
+            } 
+        } 
+        
+        //MENCETAK STRUK PESANAN
+        System.out.println("===========================================");
+        System.out.println("             STRUK PEMBAYARAN              ");
+        System.out.println("===========================================");
+        System.out.println("Rincian Pesanan:");
+        
+        //Mencari harga sesuai menu yang diinput
+        //Pencarian menu ke-1
+        if (menu1.equalsIgnoreCase(daftarMenu[0].getNama())){
+            harga1 = daftarMenu[0].getHarga();
+        } else if (menu1.equalsIgnoreCase(daftarMenu[1].getNama())){
+            harga1 = daftarMenu[1].getHarga();
+        } else if (menu1.equalsIgnoreCase(daftarMenu[2].getNama())){
+            harga1 = daftarMenu[2].getHarga();
+        } else if (menu1.equalsIgnoreCase(daftarMenu[3].getNama())){
+            harga1 = daftarMenu[3].getHarga();
+        } else if (menu1.equalsIgnoreCase(daftarMenu[4].getNama())){
+            harga1 = daftarMenu[4].getHarga();
+        }else if (menu1.equalsIgnoreCase(daftarMenu[5].getNama())){
+            harga1 = daftarMenu[5].getHarga();
+        }else if (menu1.equalsIgnoreCase(daftarMenu[6].getNama())){
+            harga1 = daftarMenu[6].getHarga();
+        }else if (menu1.equalsIgnoreCase(daftarMenu[7].getNama())){
+            harga1 = daftarMenu[7].getHarga();
+        }
+        
+        //Pencarian menu ke-2
+        if (menu2.equalsIgnoreCase(daftarMenu[0].getNama())){
+            harga2 = daftarMenu[0].getHarga();
+        } else if (menu2.equalsIgnoreCase(daftarMenu[1].getNama())){
+            harga2 = daftarMenu[1].getHarga();
+        } else if (menu2.equalsIgnoreCase(daftarMenu[2].getNama())){
+            harga2 = daftarMenu[2].getHarga();
+        } else if (menu2.equalsIgnoreCase(daftarMenu[3].getNama())){
+            harga2 = daftarMenu[3].getHarga();
+        } else if (menu2.equalsIgnoreCase(daftarMenu[4].getNama())){
+            harga2 = daftarMenu[4].getHarga();
+        }else if (menu2.equalsIgnoreCase(daftarMenu[5].getNama())){
+            harga2 = daftarMenu[5].getHarga();
+        }else if (menu2.equalsIgnoreCase(daftarMenu[6].getNama())){
+            harga2 = daftarMenu[6].getHarga();
+        }else if (menu2.equalsIgnoreCase(daftarMenu[7].getNama())){
+            harga2 = daftarMenu[7].getHarga();
+        }
+        
+        //Pencarian menu ke-3
+        if (menu3.equalsIgnoreCase(daftarMenu[0].getNama())){
+            harga3 = daftarMenu[0].getHarga();
+        } else if (menu3.equalsIgnoreCase(daftarMenu[1].getNama())){
+            harga3 = daftarMenu[1].getHarga();
+        } else if (menu3.equalsIgnoreCase(daftarMenu[2].getNama())){
+            harga3 = daftarMenu[2].getHarga();
+        } else if (menu3.equalsIgnoreCase(daftarMenu[3].getNama())){
+            harga3 = daftarMenu[3].getHarga();
+        } else if (menu3.equalsIgnoreCase(daftarMenu[4].getNama())){
+            harga3 = daftarMenu[4].getHarga();
+        }else if (menu3.equalsIgnoreCase(daftarMenu[5].getNama())){
+            harga3 = daftarMenu[5].getHarga();
+        }else if (menu3.equalsIgnoreCase(daftarMenu[6].getNama())){
+            harga3 = daftarMenu[6].getHarga();
+        }else if (menu3.equalsIgnoreCase(daftarMenu[7].getNama())){
+            harga3 = daftarMenu[7].getHarga();
+        }
+        
+        //Pencarian menu ke-4
+        if (menu4.equalsIgnoreCase(daftarMenu[0].getNama())){
+            harga4 = daftarMenu[0].getHarga();
+        } else if (menu4.equalsIgnoreCase(daftarMenu[1].getNama())){
+            harga4 = daftarMenu[1].getHarga();
+        } else if (menu4.equalsIgnoreCase(daftarMenu[2].getNama())){
+            harga4 = daftarMenu[2].getHarga();
+        } else if (menu4.equalsIgnoreCase(daftarMenu[3].getNama())){
+            harga4 = daftarMenu[3].getHarga();
+        } else if (menu4.equalsIgnoreCase(daftarMenu[4].getNama())){
+            harga4 = daftarMenu[4].getHarga();
+        }else if (menu4.equalsIgnoreCase(daftarMenu[5].getNama())){
+            harga4 = daftarMenu[5].getHarga();
+        }else if (menu4.equalsIgnoreCase(daftarMenu[6].getNama())){
+            harga4 = daftarMenu[6].getHarga();
+        }else if (menu4.equalsIgnoreCase(daftarMenu[7].getNama())){
+            harga4 = daftarMenu[7].getHarga();
+        }
+        
+        //Menghitung total biaya
+        //Menghitung harga per jenis menu
+        double total1 = harga1 * jumlah1;
+        double total2 = harga2 * jumlah2;
+        double total3 = harga3 * jumlah3;
+        double total4 = harga4 * jumlah4;
+        
+        //Total keseluruhan ditambah pajak dan biaya pelayanan sebelum diskon dan penawaran
+        double totalSebelum = total1 + total2 + total3 + total4;
+        double pajak = (totalSebelum * 0.10);
+        double biayaPelayanan = 20000;
+        double diskon = 0;
+        String infoPenawaran = "";
+        
+        //Penerapan diskon dan penawaran 
+        if (totalSebelum > 100000) {
+            diskon = (totalSebelum * 0.10);
+            infoPenawaran = "Anda mendapat diskon 10% sebesar Rp." + formatHarga.format(diskon) + ",-\n";
+        }
+        if (totalSebelum > 50000) {
+            infoPenawaran = "Anda mendapatkan penawaran Beli 1 Gratis 1 untuk kategori Minuman \n";
+        }
+        
+        //Total Akhir setelah semua biaya dan diskon
+        double totalAkhir = totalSebelum + pajak + biayaPelayanan - diskon;
+        
+        //Mencetak Struk Ketika Pesanan Selesai
+        //Menampilkan rincian setiap menu
+        if (jumlah1 > 0) {
+            System.out.printf("%-20s @Rp %s,- x%d = Rp %s,-%n", menu1, formatHarga.format(harga1), jumlah1, formatHarga.format(total1));
+        }
+        if (jumlah2 > 0) {
+            System.out.printf("%-20s @Rp %s,- x%d = Rp %s,-%n", menu2, formatHarga.format(harga2), jumlah2, formatHarga.format(total2));
+        }
+        if (jumlah3 > 0) {
+            System.out.printf("%-20s @Rp %s,- x%d = Rp %s,-%n", menu3, formatHarga.format(harga3), jumlah3, formatHarga.format(total3));
+        }
+        if (jumlah4 > 0) {
+            System.out.printf("%-20s @Rp %s,- x%d = Rp %s,-%n", menu4, formatHarga.format(harga4), jumlah4, formatHarga.format(total4));
+        }
+        
+        //MENCETAK PEMISAH SEBELUM TAMBAHAN BIAYA
+        System.out.println("===========================================");
+        
+        //Menampilkan total biaya awal sebelum biaya pajak, layanan dan diskon
+        System.out.printf("%-20s : Rp %s,-%n", "Total Harga Awal: ", formatHarga.format(totalSebelum));
+        
+        //menampilkan rincian biaya pajak dan biaya layanan
+        System.out.printf("%-20s : Rp %s,-%n", "Pajak 10%: ", formatHarga.format(pajak));
+        System.out.printf("%-20s : Rp %s,-%n", "Biaya Layanan: ", formatHarga.format(biayaPelayanan));
+        
+        //Menampilkan potongan jika ada
+        System.out.printf("%-20s : Rp %s,-%n","Potongan Diskon: ", formatHarga.format(diskon));
+                
+        System.out.println("===========================================");
+        System.out.printf("%-20s : Rp %s,-%n", "TOTAL YANG DIBAYAR", formatHarga.format(totalAkhir));
+        System.out.println("===========================================");
+        
+        //Menampilkan Info Penawaran 
+        if (!infoPenawaran.isEmpty()){
+            System.out.println("\n === PENAWARAN KHUSUS === ");
+            System.out.println(infoPenawaran);
+            System.out.println("===========================================");
+        }
+        
+        System.out.println("TERIMA KASIH TELAH DATANG KE RESTO KAMI...");
+        System.out.println("===========================================");
+    }
+}

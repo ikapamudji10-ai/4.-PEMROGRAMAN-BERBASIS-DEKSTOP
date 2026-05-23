@@ -1,0 +1,254 @@
+import java.util.Scanner;
+
+public class Main {
+
+    static Scanner input = new Scanner(System.in);
+
+    // Array menu restoran
+    static Menu[] daftarMenu = new Menu[20];
+
+    // Jumlah menu aktif
+    static int jumlahMenu = 8;
+
+    public static void main(String[] args) {
+
+        // Data awal menu
+        daftarMenu[0] = new Menu("Dimsum Mentai", "Makanan", 15000);
+        daftarMenu[1] = new Menu("Bakso Malang", "Makanan", 15000);
+        daftarMenu[2] = new Menu("Batagor", "Makanan", 10000);
+        daftarMenu[3] = new Menu("Nasi Bakar Seafood", "Makanan", 25000);
+        daftarMenu[4] = new Menu("Air Mineral", "Minuman", 5000);
+        daftarMenu[5] = new Menu("Jus Alpukat", "Minuman", 10000);
+        daftarMenu[6] = new Menu("Jus Jambu", "Minuman", 10000);
+        daftarMenu[7] = new Menu("Cappucino Coffee", "Minuman", 15000);
+
+        menuUtama();
+    }
+
+    // ================= MENU UTAMA =================
+    static void menuUtama() {
+        int pilih;
+        do {
+            System.out.println("\n===== ZIA RESTO =====");
+            System.out.println("1. Pesan Menu");
+            System.out.println("2. Manajemen Menu");
+            System.out.println("3. Keluar");
+            System.out.print("Pilih Menu : ");
+            pilih = input.nextInt();
+
+            switch (pilih) {
+                case 1 -> pemesanan();
+                case 2 -> manajemenMenu();
+                case 3 -> System.out.println("Terima kasih.");
+                default -> System.out.println("Pilihan tidak tersedia!");
+            }
+
+        } while (pilih != 3);
+    }
+
+    // ================= TAMPIL MENU =================
+    static void tampilMenu() {
+        System.out.println("\n========== DAFTAR MENU ==========");
+        System.out.println("\nMakanan:");
+        for (int i = 0; i < jumlahMenu; i++) {
+            if (daftarMenu[i].kategori.equalsIgnoreCase("Makanan")) {
+                daftarMenu[i].tampilMenu(i + 1);
+            }
+        }
+
+        System.out.println("\nMinuman:");
+        for (int i = 0; i < jumlahMenu; i++) {
+            if (daftarMenu[i].kategori.equalsIgnoreCase("Minuman")) {
+                daftarMenu[i].tampilMenu(i + 1);
+            }
+        }
+    }
+
+    // ================= PEMESANAN =================
+    static void pemesanan() {
+
+        tampilMenu();
+        int[] jumlahPesan = new int[20];
+        while (true) {
+            System.out.print("\nMasukkan nomor menu (0 = selesai): ");
+            int nomor = input.nextInt();
+            if (nomor == 0) {
+                break;
+            }
+            // Validasi input
+            if (nomor < 1 || nomor > jumlahMenu) {
+                System.out.println("Menu tidak tersedia!");
+                continue;
+            }
+            
+            //Menampilkan menu yang dipilih
+            System.out.println("Menu dipilih : " + daftarMenu[nomor - 1].nama);
+            
+            System.out.print("Jumlah pesan : ");
+            int jumlah = input.nextInt();
+            jumlahPesan[nomor - 1] += jumlah;
+        }
+        hitungTotal(jumlahPesan);
+    }
+
+    // ================= HITUNG TOTAL =================
+    static void hitungTotal(int[] jumlahPesan) {
+        
+    double subtotal = 0;
+
+    System.out.println("\n=============== STRUK ===============");
+    // Header tabel
+    System.out.printf(
+            "%-20s %-10s %-15s %-15s\n",
+            "Menu",
+            "Jumlah",
+            "Harga",
+            "Total"
+    );
+
+    // Menampilkan pesanan
+    for (int i = 0; i < jumlahMenu; i++) {
+        if (jumlahPesan[i] > 0) {
+            int hargaItem = daftarMenu[i].harga;
+            int totalItem =
+                    hargaItem * jumlahPesan[i];
+            subtotal += totalItem;
+
+            System.out.printf(
+                    "%-20s %-10d Rp.%,8d,- Rp.%,8d,-\n",
+                    daftarMenu[i].nama,
+                    jumlahPesan[i],
+                    hargaItem,
+                    totalItem
+            );
+        }
+    }
+    System.out.println("-----------------------------------------------------------");
+    // Pajak
+    double pajak = subtotal * 0.10;
+    // Biaya pelayanan
+    int pelayanan = 20000;
+    // Diskon
+    double diskon = 0;
+    // Jika subtotal > 100rb
+    if (subtotal > 100000) {
+        diskon = subtotal * 0.10;
+    }
+
+    // Total akhir
+    double totalBayar =
+            subtotal + pajak + pelayanan - diskon;
+
+    // Tampilkan rincian
+    System.out.printf("Subtotal       : Rp.%,8.0f,-\n", subtotal);
+    System.out.printf("Pajak 10%%      : Rp.%,8.0f,-\n", pajak);
+    System.out.printf("Biaya Layanan  : Rp.%,8d,-\n", pelayanan);
+    System.out.printf("Diskon         : Rp.%,8.0f,-\n", diskon);
+    System.out.println("-----------------------------------------------------------");
+    System.out.printf("Total Bayar    : Rp.%,8.0f,-\n", totalBayar);
+    
+    // Pesan diskon
+    if (subtotal > 100000) {
+        System.out.println("\nSelamat, anda mendapat diskon 10%");
+        System.out.println("karena total biaya keseluruhan pesanan sudah melebihi Rp 100.000,-");
+    }
+
+    // Promo minuman
+    if (subtotal > 50000) {
+        System.out.println("\nSelamat, anda mendapatkan penawaran beli satu gratis satu untuk salah satu kategori minuman ");
+        System.out.println("karena total biaya keseluruhan pesanan melebihi Rp 50.000,-");
+    }
+        System.out.println("\nTERIMAKASIH TELAH DATANG KE ZIA RESTO....");
+        System.out.println("========================================");
+}
+    // ================= MANAJEMEN MENU =================
+    static void manajemenMenu() {
+        int pilih;
+        do {
+            System.out.println("\n===== MANAJEMEN MENU =====");
+            System.out.println("1. Tambah Menu");
+            System.out.println("2. Ubah Harga");
+            System.out.println("3. Hapus Menu");
+            System.out.println("4. Kembali");
+            System.out.print("Pilih : ");
+            pilih = input.nextInt();
+            input.nextLine();
+
+            switch (pilih) {
+                case 1 -> tambahMenu();
+                case 2 -> ubahHarga();
+                case 3 -> hapusMenu();
+                case 4 -> {
+                }
+                default -> System.out.println("Pilihan salah!");
+            }
+        } while (pilih != 4);
+    }
+
+    // ================= TAMBAH MENU =================
+    static void tambahMenu() {
+        System.out.print("Nama Menu : ");
+        String nama = input.nextLine();
+
+        System.out.print("Kategori : ");
+        String kategori = input.nextLine();
+
+        System.out.print("Harga : ");
+        int harga = input.nextInt();
+
+        daftarMenu[jumlahMenu] =
+                new Menu(nama, kategori, harga);
+        jumlahMenu++;
+        System.out.println("Menu berhasil ditambahkan!");
+    }
+
+    // ================= UBAH HARGA =================
+    static void ubahHarga() {
+        tampilMenu();
+        System.out.print("Pilih nomor menu : ");
+        int nomor = input.nextInt();
+
+        if (nomor < 1 || nomor > jumlahMenu) {
+            System.out.println("Menu tidak ditemukan!");
+            return;
+        }
+
+        System.out.print("Harga baru : ");
+        int hargaBaru = input.nextInt();
+
+        System.out.print("Yakin ubah? (Ya/Tidak) : ");
+        input.nextLine();
+        String konfirmasi = input.nextLine();
+
+        if (konfirmasi.equalsIgnoreCase("Ya")) {
+            daftarMenu[nomor - 1].harga = hargaBaru;
+            System.out.println("Harga berhasil diubah!");
+        } else {
+            System.out.println("Perubahan dibatalkan.");
+        }
+    }
+
+    // ================= HAPUS MENU =================
+    static void hapusMenu() {
+
+        tampilMenu();
+
+        System.out.print("Pilih nomor menu : ");
+        int nomor = input.nextInt();
+
+        input.nextLine();
+
+        System.out.print("Yakin hapus? (Ya/Tidak) : ");
+        String konfirmasi = input.nextLine();
+
+        if (konfirmasi.equalsIgnoreCase("Ya")) {
+            for (int i = nomor - 1; i < jumlahMenu - 1; i++) {
+                daftarMenu[i] = daftarMenu[i + 1];
+            }
+            jumlahMenu--;
+            System.out.println("Menu berhasil dihapus!");
+        } else {
+            System.out.println("Penghapusan dibatalkan.");
+        }
+    }
+}
